@@ -35,7 +35,7 @@ export default function Home() {
   />
 </a>
 
-      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-5 text-sm"><a href="#machines">Our machines</a><a href="#easy-shopping">How to use our coolers</a><a href="#advertise">Advertising</a><a className="nav-cta" href="#request-machine">Free machine <Arrow /></a></nav>
+      <nav aria-label="Main navigation" className="flex flex-wrap items-center gap-5 text-sm"><a href="#machines">Our machines</a><a href="#easy-shopping">How to use our coolers</a><a href="#coffee">Coffee</a><a href="#advertise">Advertising</a><a className="nav-cta" href="#request-machine">Free machine <Arrow /></a></nav>
     </header>
     <HolidayBanner />
     <main id="main">
@@ -264,7 +264,46 @@ export default function Home() {
         <p className="muted mt-6 text-sm">Equipment placement is subject to site approval. Products purchased from the machine are not free.</p>
         <a className="button button-orange mt-6" href="#contact">Request a machine <Arrow /></a>
       </section>
-      <section id="advertise" className="process-section">
+      <section id="coffee" className="shell section-space" aria-label="Premium coffee stations">
+  <div className="section-heading">
+    <p className="eyebrow">COMING SOON · PREMIUM COFFEE SERVICE</p>
+    <h2>Better Breaks. <span className="sunset-text">Better Coffee.</span></h2>
+    <p>We're expanding Rio Grande Refresh with self-service coffee stations designed to bring the coffee shop experience to New Mexico workplaces.</p>
+  </div>
+  <div className="solution-card grid items-center gap-8 lg:grid-cols-2">
+    <div className="overflow-hidden rounded-2xl bg-[#102326]">
+      <img src="https://dailybreakstore.com/images/products/coffee-vending-machine/daily-break-coffee-machine-with-side-station.webp" alt="Daily Break coffee vending machine with optional side station" className="mx-auto max-h-[580px] w-full object-contain" loading="lazy" referrerPolicy="no-referrer" />
+    </div>
+    <div>
+      <p className="eyebrow">YOUR FAVORITE DRINK. YOUR WAY.</p>
+      <h3 className="mt-3 text-3xl font-bold">A Coffee Shop Experience, Right at Work.</h3>
+      <p className="muted mt-4">From freshly ground espresso to iced lattes and specialty beverages, our planned coffee stations make it easy to enjoy a personalized drink without leaving your workplace.</p>
+      <div className="mt-6 grid gap-3 sm:grid-cols-2">
+        {[
+          ["40+ drink possibilities", "Hot, iced and specialty recipes."],
+          ["Freshly ground coffee", "Whole-bean coffee, prepared to order."],
+          ["Built-in ice maker", "Real ice for chilled favorites."],
+          ["43-inch touchscreen", "Easy self-service drink selection."],
+          ["Customizable menu", "Adjust flavors and drink strength."],
+          ["Cashless convenience", "Planned card and mobile payment options."],
+        ].map(([title, description]) => <div key={title} className="rounded-xl border border-teal-400/25 bg-teal-400/5 p-4"><strong className="text-teal-200">{title}</strong><p className="muted mt-1 text-sm">{description}</p></div>)}
+      </div>
+      <a href="#contact" className="button button-orange mt-6">Request a Coffee Station <Arrow /></a>
+      <p className="muted mt-3 text-sm">Now accepting inquiries. Placement, menu and service terms subject to availability and site approval.</p>
+    </div>
+  </div>
+  <div className="mt-8 grid gap-5 lg:grid-cols-2">
+    <article className="solution-card"><img src="https://dailybreakstore.com/images/products/coffee-vending-machine/daily-break-coffee-vending-machine-40-drink-recipes.webp" alt="Example menu of hot and iced coffee, matcha, lemonade and shakes" loading="lazy" referrerPolicy="no-referrer" className="w-full rounded-xl object-contain" /><h3 className="mt-4 text-xl font-bold">Something for Every Taste</h3><p className="muted mt-2">Espresso, cappuccino, mocha, caramel lattes, hot chocolate, chai, matcha, lemonade and protein shakes. Selections depend on configured ingredients.</p></article>
+    <article className="solution-card"><img src="https://dailybreakstore.com/images/products/coffee-vending-machine/daily-break-coffee-vending-machine-43-inch-touchscreen.webp" alt="Premium coffee kiosk with large interactive screen" loading="lazy" referrerPolicy="no-referrer" className="max-h-[440px] w-full rounded-xl object-contain" /><h3 className="mt-4 text-xl font-bold">Choose. Pay. Enjoy.</h3><p className="muted mt-2">Select your drink, personalize available options, pay and collect your freshly prepared beverage.</p></article>
+  </div>
+  <div className="mt-6 grid gap-5 md:grid-cols-2">
+    <article className="solution-card"><img src="https://dailybreakstore.com/images/products/coffee-vending-machine/daily-break-coffee-vending-machine-office-dining.webp" alt="Illustrative coffee and vending station in a workplace dining area" loading="lazy" referrerPolicy="no-referrer" className="aspect-[5/4] w-full rounded-xl object-cover" /><h3 className="mt-4 text-xl font-bold">Upgrade Your Break Room</h3><p className="muted mt-2">Pair premium coffee with smart coolers for a complete refreshment experience.</p></article>
+    <article className="solution-card"><img src="https://dailybreakstore.com/images/products/coffee-vending-machine/daily-break-coffee-vending-machine-airport-location.webp" alt="Illustrative coffee kiosk in a busy terminal" loading="lazy" referrerPolicy="no-referrer" className="aspect-[5/4] w-full rounded-xl object-cover" /><h3 className="mt-4 text-xl font-bold">Designed for Busy Locations</h3><p className="muted mt-2">Offices, manufacturing facilities, hotels, hospitals, gyms and other high-traffic indoor spaces.</p></article>
+  </div>
+  <p className="muted mt-4 text-center text-xs">Manufacturer imagery: Daily Break. Illustrative equipment and configurations, not current Rio Grande Refresh installations.</p>
+  <div className="mt-8 text-center"><a href="#contact" className="button button-orange">Bring Premium Coffee to Your Business <Arrow /></a></div>
+</section>
+<section id="advertise" className="process-section">
   <div className="shell section-space">
     <div className="mb-9">
       <p className="eyebrow">ADVERTISE WITH RIO GRANDE REFRESH</p>
@@ -325,7 +364,7 @@ export default function Home() {
 <label htmlFor="inquiry-email" className="font-bold text-sm">Email</label><input id="inquiry-email" name="email" type="email" autoComplete="email" required className="w-full rounded-md p-3 text-slate-900 bg-white" />
 <label htmlFor="inquiry-business" className="font-bold text-sm">Company / workplace</label><input id="inquiry-business" name="company" type="text" className="w-full rounded-md p-3 text-slate-900 bg-white" />
 <label htmlFor="inquiry-phone" className="font-bold text-sm">Phone (optional)</label><input id="inquiry-phone" name="phone" type="tel" className="w-full rounded-md p-3 text-slate-900 bg-white" />
-<label htmlFor="inquiry-type" className="font-bold text-sm">How can we help?</label><select id="inquiry-type" name="inquiry_type" required defaultValue="" className="w-full rounded-md p-3 text-slate-900 bg-white"><option value="" disabled>Select a topic</option><option>Request a free machine</option><option>Advertise on vending screens</option><option>General question</option></select>
+<label htmlFor="inquiry-type" className="font-bold text-sm">How can we help?</label><select id="inquiry-type" name="inquiry_type" required defaultValue="" className="w-full rounded-md p-3 text-slate-900 bg-white"><option value="" disabled>Select a topic</option><option>Request a free machine</option><option>Request a coffee station</option><option>Advertise on vending screens</option><option>General question</option></select>
 <label htmlFor="inquiry-message" className="font-bold text-sm">Message</label><textarea id="inquiry-message" name="message" rows={4} required className="w-full rounded-md p-3 text-slate-900 bg-white" />
 <button className="button button-dark cursor-pointer" type="submit">Send inquiry <Arrow /></button>
 </form><a className="font-bold" href="tel:+15059200299">(505) 920-0299</a></div><a className="inline-block mt-5 text-sm break-all" href={`mailto:${email}`}>{email}</a></div></section>
