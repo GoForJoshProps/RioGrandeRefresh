@@ -37,8 +37,8 @@ export default function HolidayBanner() {
   return (
     <>
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" style={{ contain: "layout style" }}>
-      {Array.from({ length: christmas ? 30 : 21 }, (_, i) => (
-        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: christmas ? "#ffffff" : undefined, textShadow: christmas ? "0 0 5px #8dc9e8" : undefined, fontSize: `${christmas ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + i * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + i * 29)}deg` }}>
+      {Array.from({ length: christmas ? 80 : 21 }, (_, i) => (
+        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: christmas ? "#ffffff" : undefined, textShadow: christmas ? "0 0 5px #8dc9e8" : undefined, fontSize: `${christmas ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + (christmas ? i % 21 : i) * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + (christmas ? i % 21 : i) * 29)}deg` }}>
           {christmas ? ["❄", "❅", "❆", "•"][i % 4] : i < 16 ? ["🍁", "🍂", "🍁", "🍂"][i % 4] : ["🍃", "🍂", "🍁", "🍃", "🍂"][i - 16]}
         </span>
       ))}
