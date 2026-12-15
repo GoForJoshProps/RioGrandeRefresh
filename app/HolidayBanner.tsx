@@ -17,7 +17,7 @@ const holidays = [
     id: "christmas-2026",
     start: "2026-11-27",
     end: "2026-12-25",
-    title: "Merry Christmas",
+    title: "Happy Holidays",
     message: "From Rio Grande Refresh — wishing our New Mexico businesses and teams a joyful holiday season.",
     symbols: "❄️ 🎄 ❄️",
   },
