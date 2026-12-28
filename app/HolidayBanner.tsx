@@ -21,6 +21,14 @@ const holidays = [
     message: "From Rio Grande Refresh — wishing our New Mexico businesses and teams a joyful holiday season.",
     symbols: "❄️ 🎄 ❄️",
   },
+  {
+    id: "new-year-2027",
+    start: "2026-12-26",
+    end: "2027-01-03",
+    title: "Happy New Year 2027",
+    message: "From Rio Grande Refresh — wishing our New Mexico businesses and teams a fresh, successful year ahead.",
+    symbols: "✨ 🎉 ✨",
+  },
 ];
 
 export default function HolidayBanner() {
@@ -33,13 +41,14 @@ export default function HolidayBanner() {
   const holiday = holidays.find((item) => today && today >= item.start && today <= item.end);
   if (!holiday) return null;
 
-  const christmas = holiday.id.startsWith("christmas");
+  const newYear = holiday.id.startsWith("new-year");
+  const winter = holiday.id.startsWith("christmas") || newYear;
   return (
     <>
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" style={{ contain: "layout style" }}>
-      {Array.from({ length: christmas ? 80 : 21 }, (_, i) => (
-        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: christmas ? "#ffffff" : undefined, textShadow: christmas ? "0 0 5px #8dc9e8" : undefined, fontSize: `${christmas ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + (christmas ? i % 21 : i) * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + (christmas ? i % 21 : i) * 29)}deg` }}>
-          {christmas ? ["❄", "❅", "❆", "•"][i % 4] : i < 16 ? ["🍁", "🍂", "🍁", "🍂"][i % 4] : ["🍃", "🍂", "🍁", "🍃", "🍂"][i - 16]}
+      {Array.from({ length: winter ? 80 : 21 }, (_, i) => (
+        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: winter ? "#ffffff" : undefined, textShadow: winter ? "0 0 5px #8dc9e8" : undefined, fontSize: `${winter ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + (winter ? i % 21 : i) * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + (winter ? i % 21 : i) * 29)}deg` }}>
+          {winter ? ["❄", "❅", "❆", "•"][i % 4] : i < 16 ? ["🍁", "🍂", "🍁", "🍂"][i % 4] : ["🍃", "🍂", "🍁", "🍃", "🍂"][i - 16]}
         </span>
       ))}
     </div>
@@ -52,8 +61,8 @@ export default function HolidayBanner() {
       .holiday-falling-leaf { animation-name: holidayLeafFall; animation-timing-function: linear; animation-iteration-count: infinite; will-change: transform; }
       @media (prefers-reduced-motion: reduce) { .holiday-falling-leaf { display: none; } }
     `}</style>
-    <aside aria-label={holiday.title} className={`relative overflow-hidden border-y bg-gradient-to-r px-4 py-3 text-center text-white ${christmas ? "border-emerald-300/30 from-[#123b32] via-[#215b49] to-[#123b32]" : "border-orange-300/30 from-[#572b20] via-[#8e4c27] to-[#572b20]"}`}>
-      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" style={{ backgroundImage: christmas ? "radial-gradient(circle at 15% 50%, #d8f5ff 0, transparent 28%), radial-gradient(circle at 85% 50%, #d8f5ff 0, transparent 28%)" : "radial-gradient(circle at 15% 50%, #f7b85d 0, transparent 28%), radial-gradient(circle at 85% 50%, #f7b85d 0, transparent 28%)" }} />
+    <aside aria-label={holiday.title} className={`relative overflow-hidden border-y bg-gradient-to-r px-4 py-3 text-center text-white ${newYear ? "border-amber-300/40 from-[#123b32] via-[#73551f] to-[#123b32]" : winter ? "border-emerald-300/30 from-[#123b32] via-[#215b49] to-[#123b32]" : "border-orange-300/30 from-[#572b20] via-[#8e4c27] to-[#572b20]"}`}>
+      <div className="pointer-events-none absolute inset-0 opacity-20" aria-hidden="true" style={{ backgroundImage: newYear ? "radial-gradient(circle at 15% 50%, #f9d77d 0, transparent 28%), radial-gradient(circle at 85% 50%, #f9d77d 0, transparent 28%)" : winter ? "radial-gradient(circle at 15% 50%, #d8f5ff 0, transparent 28%), radial-gradient(circle at 85% 50%, #d8f5ff 0, transparent 28%)" : "radial-gradient(circle at 15% 50%, #f7b85d 0, transparent 28%), radial-gradient(circle at 85% 50%, #f7b85d 0, transparent 28%)" }} />
       <div className="relative mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-4 gap-y-1">
         <span aria-hidden="true" className="text-xl">{holiday.symbols}</span>
         <strong className="text-base font-extrabold tracking-wide sm:text-lg">{holiday.title}!</strong>
