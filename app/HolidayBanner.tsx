@@ -42,13 +42,13 @@ export default function HolidayBanner() {
   if (!holiday) return null;
 
   const newYear = holiday.id.startsWith("new-year");
-  const winter = holiday.id.startsWith("christmas") || newYear;
+  const winter = holiday.id.startsWith("christmas");
   return (
     <>
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[45] overflow-hidden" style={{ contain: "layout style" }}>
-      {Array.from({ length: winter ? 80 : 21 }, (_, i) => (
-        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: winter ? "#ffffff" : undefined, textShadow: winter ? "0 0 5px #8dc9e8" : undefined, fontSize: `${winter ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + (winter ? i % 21 : i) * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + (winter ? i % 21 : i) * 29)}deg` }}>
-          {winter ? ["❄", "❅", "❆", "•"][i % 4] : i < 16 ? ["🍁", "🍂", "🍁", "🍂"][i % 4] : ["🍃", "🍂", "🍁", "🍃", "🍂"][i - 16]}
+      {Array.from({ length: newYear ? 36 : winter ? 80 : 21 }, (_, i) => (
+        <span key={i} className="holiday-falling-leaf absolute top-0 select-none" style={{ left: `${(i * 37 + 11) % 100}%`, color: winter ? "#ffffff" : undefined, textShadow: newYear ? "0 0 6px #d9af54" : winter ? "0 0 5px #8dc9e8" : undefined, fontSize: `${newYear ? 20 + (i % 4) * 3 : winter ? 10 + (i % 5) * 4 : i < 16 ? 29 + (i % 4) * 6 : 34 + ((i - 16) % 3) * 7}px`, opacity: 0.65 + (i % 3) * 0.1, animationDuration: `${11 + (i % 6) * 2.2 + (i >= 16 ? 3 : 0)}s`, animationDelay: `${-i * 2.7}s`, ["--leaf-drift" as string]: `${(i % 2 ? -1 : 1) * (35 + ((winter || newYear) ? i % 21 : i) * 9)}px`, ["--leaf-rotate" as string]: `${(i % 2 ? -1 : 1) * (280 + ((winter || newYear) ? i % 21 : i) * 29)}deg` }}>
+          {newYear ? ["🍾", "⭐", "🎉"][i % 3] : winter ? ["❄", "❅", "❆", "•"][i % 4] : i < 16 ? ["🍁", "🍂", "🍁", "🍂"][i % 4] : ["🍃", "🍂", "🍁", "🍃", "🍂"][i - 16]}
         </span>
       ))}
     </div>
